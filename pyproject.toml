@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "push-notification-service"
+version = "0.1.0"
+description = "A simple FastAPI service for creating and dispatching push notifications"
+authors = [{name = "Demo"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.105.0",
+    "uvicorn[standard]>=0.24.0",
+    "httpx>=0.25.0",
+    "pydantic>=1.10.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21"
+]
+
+[tool.setuptools]
+package-dir = {"" = "app"}
+packages = ["push_notifications"]
