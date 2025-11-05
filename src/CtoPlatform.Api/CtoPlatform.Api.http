@@ -1,0 +1,6 @@
+@CtoPlatform.Api_HostAddress = http://localhost:5287
+
+GET {{CtoPlatform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
