@@ -17,12 +17,21 @@ class NotificationStatus(str, Enum):
 
 
 class NotificationBase(BaseModel):
-    title: str = Field(..., max_length=255, description="Short headline displayed to the user")
-    body: str = Field(..., max_length=1024, description="Body message of the notification")
-    target_token: str = Field(..., max_length=512, description="Push token or target identifier")
-    data: Optional[Dict[str, Any]] = Field(default=None, description="Additional payload data")
+    title: str = Field(
+        ..., max_length=255, description="Short headline displayed to the user"
+    )
+    body: str = Field(
+        ..., max_length=1024, description="Body message of the notification"
+    )
+    target_token: str = Field(
+        ..., max_length=512, description="Push token or target identifier"
+    )
+    data: Optional[Dict[str, Any]] = Field(
+        default=None, description="Additional payload data"
+    )
     scheduled_for: Optional[datetime] = Field(
-        default=None, description="Optional ISO timestamp to send the notification later"
+        default=None,
+        description="Optional ISO timestamp to send the notification later",
     )
 
     @validator("scheduled_for", pre=True)
@@ -47,8 +56,12 @@ class NotificationCreate(NotificationBase):
 class Notification(NotificationBase):
     id: str = Field(..., description="Notification identifier")
     created_at: datetime = Field(..., description="Creation timestamp in UTC")
-    status: NotificationStatus = Field(..., description="Delivery status of the notification")
-    last_error: Optional[str] = Field(default=None, description="Last error message if delivery failed")
+    status: NotificationStatus = Field(
+        ..., description="Delivery status of the notification"
+    )
+    last_error: Optional[str] = Field(
+        default=None, description="Last error message if delivery failed"
+    )
 
     class Config:
         orm_mode = True

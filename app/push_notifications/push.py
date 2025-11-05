@@ -14,8 +14,7 @@ _FCM_ENDPOINT = "https://fcm.googleapis.com/fcm/send"
 
 
 class NotificationSender(Protocol):
-    async def send(self, notification: Notification) -> None:
-        ...
+    async def send(self, notification: Notification) -> None: ...
 
 
 class ConsoleNotificationSender:

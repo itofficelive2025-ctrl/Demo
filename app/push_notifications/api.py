@@ -6,17 +6,10 @@ import logging
 from fastapi import APIRouter, HTTPException, Query, status
 
 from .models import Notification, NotificationCreate, NotificationStatus
-from .service import (
-    NotificationAlreadySentError,
-    NotificationDeliveryError,
-    NotificationNotFoundError,
-    NotificationNotReadyError,
-    NotificationServiceError,
-    create_notification,
-    get_notification,
-    list_notifications,
-    send_notification,
-)
+from .service import (NotificationAlreadySentError, NotificationDeliveryError,
+                      NotificationNotFoundError, NotificationNotReadyError,
+                      NotificationServiceError, create_notification,
+                      get_notification, list_notifications, send_notification)
 
 logger = logging.getLogger(__name__)
 
@@ -42,8 +35,7 @@ async def create_notification_endpoint(
     notification = create_notification(payload)
 
     should_dispatch = (
-        dispatch_immediately
-        and notification.status == NotificationStatus.PENDING
+        dispatch_immediately and notification.status == NotificationStatus.PENDING
     )
 
     if should_dispatch:
@@ -63,7 +55,9 @@ async def get_notification_endpoint(notification_id: str) -> Notification:
     try:
         return get_notification(notification_id)
     except NotificationNotFoundError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
+        ) from exc
 
 
 @router.post("/{notification_id}/send", response_model=Notification)
@@ -71,10 +65,18 @@ async def send_notification_endpoint(notification_id: str) -> Notification:
     try:
         return await send_notification(notification_id)
     except NotificationNotFoundError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
+        ) from exc
     except NotificationAlreadySentError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=str(exc)
+        ) from exc
     except NotificationNotReadyError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=str(exc)
+        ) from exc
     except NotificationDeliveryError as exc:
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)
+        ) from exc

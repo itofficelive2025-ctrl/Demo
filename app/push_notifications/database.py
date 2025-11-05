@@ -83,7 +83,9 @@ def create_notification(payload: NotificationCreate) -> Notification:
     notification_id = str(uuid4())
     created_at = datetime.now(timezone.utc)
     scheduled_for = (
-        payload.scheduled_for.astimezone(timezone.utc) if payload.scheduled_for else None
+        payload.scheduled_for.astimezone(timezone.utc)
+        if payload.scheduled_for
+        else None
     )
 
     if scheduled_for and scheduled_for > created_at:

@@ -3,7 +3,6 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 import pytest
-
 from push_notifications import models, service
 from push_notifications.database import init_db
 from push_notifications.push import reset_notification_sender
@@ -81,7 +80,9 @@ async def test_failed_delivery_updates_status(monkeypatch):
     created = service.create_notification(payload)
 
     class FailingSender:
-        async def send(self, notification):  # pragma: no cover - specific to failure path
+        async def send(
+            self, notification
+        ):  # pragma: no cover - specific to failure path
             raise RuntimeError("provider failure")
 
     monkeypatch.setattr(service, "get_notification_sender", lambda: FailingSender())

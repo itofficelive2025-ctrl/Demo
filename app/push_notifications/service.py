@@ -45,7 +45,9 @@ def get_notification(notification_id: str) -> Notification:
     database.init_db()
     notification = database.get_notification(notification_id)
     if notification is None:
-        raise NotificationNotFoundError(f"Notification '{notification_id}' was not found")
+        raise NotificationNotFoundError(
+            f"Notification '{notification_id}' was not found"
+        )
     return notification
 
 
@@ -54,7 +56,10 @@ def _assert_ready_to_send(notification: Notification) -> None:
         raise NotificationAlreadySentError(
             f"Notification '{notification.id}' has already been delivered"
         )
-    if notification.status == NotificationStatus.SCHEDULED and notification.scheduled_for:
+    if (
+        notification.status == NotificationStatus.SCHEDULED
+        and notification.scheduled_for
+    ):
         now = datetime.now(timezone.utc)
         if notification.scheduled_for > now:
             raise NotificationNotReadyError(
@@ -62,10 +67,14 @@ def _assert_ready_to_send(notification: Notification) -> None:
             )
 
 
-def _update_status(notification_id: str, status: NotificationStatus, error: str | None) -> Notification:
+def _update_status(
+    notification_id: str, status: NotificationStatus, error: str | None
+) -> Notification:
     updated = database.update_notification_status(notification_id, status, error)
     if updated is None:
-        raise NotificationNotFoundError(f"Notification '{notification_id}' was not found")
+        raise NotificationNotFoundError(
+            f"Notification '{notification_id}' was not found"
+        )
     return updated
 
 
@@ -79,7 +88,9 @@ async def send_notification(notification_id: str) -> Notification:
 
     try:
         await sender.send(notification)
-    except Exception as exc:  # pragma: no cover - defensive, depends on external services
+    except (
+        Exception
+    ) as exc:  # pragma: no cover - defensive, depends on external services
         updated = _update_status(notification.id, NotificationStatus.FAILED, str(exc))
         raise NotificationDeliveryError(str(exc)) from exc
     else:
